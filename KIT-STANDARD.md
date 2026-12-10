@@ -1,16 +1,18 @@
 # techsilon-oss kit standard
 
-Every kit in [techsilon-oss](https://github.com/techsilon-oss) reads and acts the same way, so someone who learned one kit finds the same things in the same places in the next.
+Every repository in [techsilon-oss](https://github.com/techsilon-oss) reads and acts the same way, so someone who learned one finds the same things in the same places in the next. Most repositories here are kits, so the standard often says "kit". A rule under [All repositories](#all-repositories) applies to every repository, kit or not. The [map of the organisation](README.md#how-techsilon-oss-is-organised) lists the repositories.
 
 This file is the standard. Each kit's README links here, and each kit has a checklist issue tracking what it still lacks. Change the standard here, in a PR. Never in a kit's own copy, because kits don't keep one.
 
-**Two kinds of kit.** Rules under [All kits](#all-kits) apply to every repo. Rules under [Plugin kits](#plugin-kits) apply only to kits that ship a Claude Code plugin (govkit, qa-kit, docs-kit). release-gate-kit and gh-runner-kit are not plugins.
+**Two kinds of rule.** Rules under [All repositories](#all-repositories) apply to every repository. Rules under [Plugin kits](#plugin-kits) apply only to kits that ship a Claude Code plugin (govkit, qa-kit, docs-kit). release-gate-kit and gh-runner-kit are not plugins.
 
 **The command line is the product.** Every kit works with Git and its runtime alone, in any terminal or CI. A Claude Code plugin is an optional layer over the same commands, never the only way in.
 
 ---
 
-## All kits
+<a id="all-kits"></a>
+
+## All repositories
 
 ### Files
 | File | What it holds |
@@ -56,6 +58,18 @@ A kit that changes license says so in its README and CHANGELOG, in these words: 
 ### Names and trademarks
 The license covers the code, not the names. "Techsilon" and the kit names are trademarks of Techsilon LLC, as [TRADEMARKS.md](TRADEMARKS.md) says. A fork may use the code under the license; it uses its own name.
 
+### Outside services: through adapters
+A kit reaches every outside service through an adapter: the code host, the work tracker, the CI system and the test manager. The kit's core names no vendor.
+
+- **The repository chooses the service in the kit's config**, with one setting for each role. govkit, for example, uses `host` and `tracker`. A role that the repository does not use has no setting.
+- **One adapter for each service, inside the kit that uses it.** The adapter says plainly what it cannot do.
+- **GitHub is the first adapter.** Azure DevOps is the second ([.github#3](https://github.com/techsilon-oss/.github/issues/3)). Others come when someone needs them.
+- **A neutral format comes before an adapter.** If a standard file format does the job, the kit writes it, and an adapter is optional. For example, test results go out as JUnit XML, which most test managers import.
+- **One way to connect to a service, in every kit.** A team that connects one kit to a service connects every kit the same way:
+  - **Azure DevOps:** the setting `azureDevOps` holds `organization` (the URL, `https://dev.azure.com/<org>`) and `project`. Sign in with the Azure CLI (`az login`), or put a personal access token in the environment variable `AZURE_DEVOPS_EXT_PAT`.
+  - **GitHub:** sign in with the GitHub CLI (`gh auth login`), or put a token in the environment variable `GH_TOKEN`.
+  - Never a token in a config file or in a doc.
+
 ### Upstream never names a consumer
 A kit's docs, templates and code never name a repo that uses the kit. Conditions about specific consumers live in the kit's issues.
 
@@ -98,6 +112,16 @@ Each module, or the kit as a whole, has a note: what you get, what it changes ou
 ### Links at every touch point
 The module note links to its guide; init ends with next steps and links; **every doctor finding links to its fix**.
 
+### Published plugins
+A user who installed a plugin keeps a working copy when we reorganise. So:
+1. **Keep the repository name and owner.** The marketplace is added by them (`techsilon-oss/<repo>`).
+2. **Keep the marketplace name and the plugin name.** The install command uses both (`<plugin>@<marketplace>`).
+3. **Keep each skill name.** To rename a skill, keep the old name as an alias that runs the new one, say until which date, and give the steps in `docs/UPGRADING.md`.
+4. **A doc that a skill reads moves only in the pull request that changes the skill.**
+5. **Never move or delete a release tag.** A user who pinned a version keeps the same code.
+
+Each plugin kit is its own marketplace. A listing in another directory, such as the Claude plugin directory, points to the same repository and release tags. It adds a way to find the kit, never a second copy.
+
 ### Security rules
 Learned in govkit 0.9.0–0.9.1. A skill's `allowed-tools` runs commands without asking, so:
 - **Pre-approve only the plugin's own scripts**, by their path under `${CLAUDE_PLUGIN_ROOT}`, quoted as the skill invokes them. **Never** a wildcard before a script name (`node *x.mjs`). It matches a repo's look-alike file.
@@ -108,4 +132,4 @@ Learned in govkit 0.9.0–0.9.1. A skill's `allowed-tools` runs commands without
 
 ---
 
-_Adopted 2026-10-29 (govkit#16). Amended 2026-11-13: the command line is the product; Apache-2.0 and `NOTICE`; names and trademarks; DCO; release tags never move; Documentation. Kit checklists: one issue per kit, linked from govkit#16._
+_Adopted 2026-10-29 (govkit#16). Amended 2026-11-13: the command line is the product; Apache-2.0 and `NOTICE`; names and trademarks; DCO; release tags never move; Documentation. Amended 2026-12-10: the rules apply to all repositories; outside services through adapters; published plugins. Kit checklists: one issue per kit, linked from govkit#16._
