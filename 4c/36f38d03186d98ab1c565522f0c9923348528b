@@ -1,0 +1,23 @@
+KIT-STANDARD.md
+  s_ea61bafd530159::t_c23a65ada64c20 3,7,13-15,61-72,115-124,135
+README.md
+  s_ea61bafd530159::t_8cb63510c48b39 3,5-9,11-12,16-79,81-88
+profile/README.md
+  s_ea61bafd530159::t_d301f7dbc72362 3-5,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4c36f38d03186d98ab1c565522f0c9923348528b",
+  "prompts": {},
+  "sessions": {
+    "s_ea61bafd530159": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5c86d34-9541-423a-9811-4d9ea0436e93",
+        "model": "unknown"
+      },
+      "human_author": "Sujit Gangadharan <45203324+jisujit@users.noreply.github.com>"
+    }
+  }
+}
