@@ -70,9 +70,8 @@ Installed copies must keep working when we reorganise. The rules for this are in
 
 - **Live:** govkit, docs-kit, release-gate-kit, gh-runner-kit.
 - **Pre-release:** qa-kit.
-- **Ideas, not yet planned work:**
-  - a security kit that collects scanner results, SBOMs and vulnerability reports in one place ([govkit#71](https://github.com/techsilon-oss/govkit/issues/71));
-  - Azure DevOps support across the kits ([.github#3](https://github.com/techsilon-oss/.github/issues/3)).
+- **Planned across the kits:** Azure DevOps support: Repos, Pipelines and Boards in govkit, Test Plans in qa-kit ([.github#3](https://github.com/techsilon-oss/.github/issues/3)). It waits on the Azure DevOps test organisation.
+- **Ideas, not yet planned work:** a security kit that collects scanner results, SBOMs and vulnerability reports in one place ([govkit#71](https://github.com/techsilon-oss/govkit/issues/71)).
 
 **When to make a new kit.** Only for a part that has users or releases of its own. Otherwise the part is a module or configuration in a kit that exists. There is no kit for each kind of service, such as databases, payments or hosting.
 
