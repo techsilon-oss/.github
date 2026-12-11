@@ -1,0 +1,14 @@
+# Keeps the actions in this repository's reusable workflows current (KIT-STANDARD.md,
+# "Runtimes and dependencies"). This repository has no package.json.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
