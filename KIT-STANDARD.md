@@ -47,6 +47,13 @@ Every commit in a pull request carries a `Signed-off-by:` line (`git commit -s`)
 ### CI
 On every pull request: a manifest check (`claude plugin validate` for a plugin kit, the package manifest otherwise), the tests, the kit's own guardrails, the DCO check, and the plain-words check ([Documentation](#documentation)). The check a branch rule requires keeps its name across renames.
 
+### Runtimes and dependencies
+- **The minimum Node is the oldest Node LTS line that is still supported.** `engines.node` in `package.json` and the README say `>=` that line. Raise it in the first release after that line's end of life, as a breaking change. Never require a line that is not LTS yet. [Node's schedule](https://github.com/nodejs/release#release-schedule) gives the dates.
+- **CI tests every supported Node LTS line.** Add a line when it becomes LTS, and drop one at its end of life. Keep the required check's name: run the newer lines in a separate job.
+- **Dependabot keeps the dependencies and the actions current.** Every repository has `.github/dependabot.yml`: `github-actions` always, and `npm` when it has a `package.json`. Weekly, aimed at the working branch (`dev` where there is one), minor and patch updates grouped in one PR, and commit messages in the conventional form. A Dependabot PR passes the same checks and needs the same approval as any other. Dependabot signs off its commits, so the DCO check passes.
+- **A secret that CI reads on a push or a pull request is also a Dependabot secret.** Dependabot's runs cannot read Actions secrets.
+- **A tool pinned in a `run:` line stays pinned** (Claude Code for `plugin validate`, for example). Dependabot does not see it. Raise the pin by hand, in its own PR.
+
 ### Releases
 [Semver](https://semver.org/). Below 1.0, a breaking change is a minor bump and gets an UPGRADING section. **Every release has a `v<version>` git tag and a GitHub Release**, and the tag equals the version in the manifest. A rename keeps the old name working for a stated period, given as a date, not a version.
 
