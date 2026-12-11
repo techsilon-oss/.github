@@ -30,7 +30,7 @@ Change any of them through a pull request. `main` is protected.
 | [.github](https://github.com/techsilon-oss/.github) | This repository: the standard, the reusable workflows, the default files and this map | Live | No |
 | [govkit](https://github.com/techsilon-oss/govkit) | Guardrails for a repository, set up once and kept current. It leads the govkit family | Live, released | Yes |
 | [docs-kit](https://github.com/techsilon-oss/docs-kit) | One layout for `docs/`, a check that keeps it, and a mover that keeps every link working | Live, released | Yes |
-| [qa-kit](https://github.com/techsilon-oss/qa-kit) | A record for each feature and its test cases, kept in step with the code and the tests | Pre-release, built on its `dev` branch | Yes, from v0.1.0 |
+| [qa-kit](https://github.com/techsilon-oss/qa-kit) | A record for each feature and its test cases, kept in step with the code and the tests | Pre-release (0.1.0-pre.N): the checks, `/qa-init` and `/qa-doctor` | Yes |
 | [release-gate-kit](https://github.com/techsilon-oss/release-gate-kit) | Your CI checks, run on your own machine when CI can't run | Live, no releases yet: used by copy | No |
 | [gh-runner-kit](https://github.com/techsilon-oss/gh-runner-kit) | Self-hosted GitHub Actions runners that fall back to GitHub-hosted runners | Live, no releases yet: used by copy | No |
 | govkit-e2e (private) | govkit's end-to-end test project | Internal | No |
@@ -62,14 +62,14 @@ Each plugin kit is its own Claude Code plugin marketplace. To install a plugin, 
 |---|---|---|
 | govkit | `govkit-marketplace` | `/plugin marketplace add techsilon-oss/govkit`, then `/plugin install govkit@govkit-marketplace` |
 | docs-kit | `docs-kit-marketplace` | `/plugin marketplace add techsilon-oss/docs-kit`, then `/plugin install docs-kit@docs-kit-marketplace` |
-| qa-kit | None yet | From its v0.1.0 release |
+| qa-kit | `qa-kit-marketplace` | `/plugin marketplace add techsilon-oss/qa-kit`, then `/plugin install qa-kit@qa-kit-marketplace` |
 
 Installed copies must keep working when we reorganise. The rules for this are in [Published plugins](KIT-STANDARD.md#published-plugins), in the standard.
 
 ### Kits: live, pre-release and planned
 
 - **Live:** govkit, docs-kit, release-gate-kit, gh-runner-kit.
-- **Pre-release:** qa-kit.
+- **Pre-release:** qa-kit. It installs; 0.1.0 adds the authoring skills.
 - **Planned across the kits:** Azure DevOps support: Repos, Pipelines and Boards in govkit, Test Plans in qa-kit ([.github#3](https://github.com/techsilon-oss/.github/issues/3)). It waits on the Azure DevOps test organisation.
 - **Ideas, not yet planned work:** a security kit that collects scanner results, SBOMs and vulnerability reports in one place ([govkit#71](https://github.com/techsilon-oss/govkit/issues/71)).
 
