@@ -1,0 +1,21 @@
+.github/dependabot.yml
+  s_ea61bafd530159::t_c92f3bf1bdd845 1-14
+KIT-STANDARD.md
+  s_ea61bafd530159::t_8cb5188baa602d 50-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08f267de6ca63cbb8e6e8f46f73514c147bfeaf9",
+  "prompts": {},
+  "sessions": {
+    "s_ea61bafd530159": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5c86d34-9541-423a-9811-4d9ea0436e93",
+        "model": "unknown"
+      },
+      "human_author": "Sujit Gangadharan <45203324+jisujit@users.noreply.github.com>"
+    }
+  }
+}
