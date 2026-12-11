@@ -1,0 +1,19 @@
+README.md
+  s_ea61bafd530159::t_0ed166ddba0f69 33,65,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f24c6df7a2d23a981da6e24fd0b72bc4c22e3758",
+  "prompts": {},
+  "sessions": {
+    "s_ea61bafd530159": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5c86d34-9541-423a-9811-4d9ea0436e93",
+        "model": "unknown"
+      },
+      "human_author": "Sujit Gangadharan <45203324+jisujit@users.noreply.github.com>"
+    }
+  }
+}
